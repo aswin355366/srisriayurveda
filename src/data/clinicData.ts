@@ -1102,6 +1102,13 @@ export interface GoogleReviewItem {
 
 export const GOOGLE_REVIEWS: GoogleReviewItem[] = [
   {
+    id: 'review-14',
+    rating: 5,
+    timeAgo: '25 mins ago',
+    authorLabel: 'Google Review · Therapy Session',
+    text: 'I had an amazing experience! The place was very clean, calm and professional. My therapist was very skilled and checked the pressure throughout. Will definitely visit again!',
+  },
+  {
     id: 'review-13',
     rating: 5,
     timeAgo: '2 days ago',
