@@ -720,32 +720,54 @@ export default function App() {
           className="border-t border-[#E2E6DF] bg-white py-14 sm:py-16"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
-                <p className="text-xs font-semibold tracking-wide text-[#B45F27] uppercase">
-                  Wellness Packages
-                </p>
-                <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-[#1A241E] sm:text-3xl text-balance">
-                  Doctor-guided wellness & care packages
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#3F4B43] sm:text-base">
-                  Whether you have a single afternoon to unwind or need dedicated support for
-                  joints, hair, women&apos;s health, or post-delivery recovery, choose a package or
-                  ask {CLINIC_INFO.doctorName} to tailor one for you.
-                </p>
+            <div className="relative overflow-hidden rounded-2xl border border-[#E2E6DF] bg-[#F4F7F2] px-5 py-9 sm:px-8 sm:py-11">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex flex-col justify-between px-4 py-2.5 text-[11px] leading-snug font-medium text-[#1E4631]/35 select-none sm:px-6 sm:py-3 sm:text-xs"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+                  <span>വേദനാശമനം — Pain relief</span>
+                  <span>ചലനശേഷി മെച്ചപ്പെടുത്തുന്നു — Improves mobility</span>
+                  <span>നീർക്കെട്ട് കുറയ്ക്കുന്നു — Reduces swelling / inflammation</span>
+                </div>
+                <div className="hidden items-center justify-around gap-8 text-[#1E4631]/16 lg:flex">
+                  <span>ശരീരഘടന (പോസ്ച്ചർ) ശരിയാക്കുന്നു — Corrects body posture</span>
+                  <span>വേദനാശമനം — Pain relief</span>
+                  <span>മാനസിക സമ്മർദ്ദം കുറയ്ക്കുന്നു — Reduces mental stress</span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+                  <span>ശരീരഘടന (പോസ്ച്ചർ) ശരിയാക്കുന്നു — Corrects body posture</span>
+                  <span>മാനസിക സമ്മർദ്ദം കുറയ്ക്കുന്നു — Reduces mental stress</span>
+                </div>
               </div>
 
-              {/* What Makes Our Packages Special */}
-              <div className="rounded-xl border border-[#D4E2D8] bg-[#F5F9F6] p-5 lg:col-span-5">
-                <p className="text-xs font-semibold tracking-wide text-[#B45F27] uppercase">
-                  What Makes Our Packages Special
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#2C3A31]">
-                  Every package features four therapeutic oils for the body, paired with two
-                  additional specialized formulations dedicated to the head and face. Combined
-                  with a personalized doctor&apos;s consultation, each treatment ensures tailored
-                  care and optimal results.
-                </p>
+              <div className="relative z-10 my-3 grid grid-cols-1 gap-6 sm:my-2 lg:grid-cols-12 lg:items-center">
+                <div className="rounded-xl border border-[#E2E6DF]/90 bg-white/88 p-5 backdrop-blur-[2px] lg:col-span-7">
+                  <p className="text-xs font-semibold tracking-wide text-[#B45F27] uppercase">
+                    Wellness Packages
+                  </p>
+                  <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-[#1A241E] sm:text-3xl text-balance">
+                    Doctor-guided wellness & care packages
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#2C3A31] sm:text-base">
+                    Whether you have a single afternoon to unwind or need dedicated support for
+                    joints, hair, women&apos;s health, or post-delivery recovery, choose a package or
+                    ask {CLINIC_INFO.doctorName} to tailor one for you.
+                  </p>
+                </div>
+
+                {/* What Makes Our Packages Special */}
+                <div className="rounded-xl border border-[#D4E2D8] bg-[#F5F9F6]/92 p-5 backdrop-blur-[2px] lg:col-span-5">
+                  <p className="text-xs font-semibold tracking-wide text-[#B45F27] uppercase">
+                    What Makes Our Packages Special
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#2C3A31]">
+                    Every package features four therapeutic oils for the body, paired with two
+                    additional specialized formulations dedicated to the head and face. Combined
+                    with a personalized doctor&apos;s consultation, each treatment ensures tailored
+                    care and optimal results.
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -851,6 +873,10 @@ export default function App() {
                         <p className="mt-2.5 text-sm leading-relaxed text-[#3F4B43]">
                           {pkg.summary}
                         </p>
+                        <div className="mt-3 rounded-lg border border-[#CFE0D4] bg-[#EDF5EF] px-3 py-2 text-xs leading-relaxed text-[#1F3A2B]">
+                          <span className="font-semibold text-[#1E4631]">Ideal for: </span>
+                          {pkg.idealFor}
+                        </div>
                       </div>
                     </div>
 

@@ -231,8 +231,8 @@ export function PosterModal({
 
                 {idealFor && (
                   <div className="border-t border-[#E2E6DF] pt-3">
-                    <p className="text-xs text-[#556158]">
-                      <span className="font-semibold text-[#1A241E]">Ideal for: </span>
+                    <p className="rounded-lg border border-[#CFE0D4] bg-[#EDF5EF] px-3.5 py-2.5 text-xs leading-relaxed text-[#1F3A2B]">
+                      <span className="font-semibold text-[#1E4631]">Ideal for: </span>
                       {idealFor}
                     </p>
                   </div>
