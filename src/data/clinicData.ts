@@ -1136,6 +1136,13 @@ export interface GoogleReviewItem {
 
 export const GOOGLE_REVIEWS: GoogleReviewItem[] = [
   {
+    id: 'review-15',
+    rating: 5,
+    timeAgo: '2 days ago',
+    authorLabel: 'Google Review · Relaxing Massage',
+    text: 'Truly good experience. The staff is very polite and friendly. The doctor is very genuine and addresses the concern. The masseur is dedicated. The massage is very relaxing and is done with love and care. I loved it and will return when i come to my home town again. I was at home for three days and i took the relaxing massage for all three days. Best was my request for appointment was accommodated without delay. Thank you.',
+  },
+  {
     id: 'review-14',
     rating: 5,
     timeAgo: '25 mins ago',
