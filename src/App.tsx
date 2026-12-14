@@ -41,9 +41,11 @@ import {
   CLINIC_GALLERY_IMAGES,
   DOCTOR_ACHIEVEMENTS,
   GOOGLE_REVIEWS,
+  buildPackageWhatsAppLink,
 } from './data/clinicData';
 import { PosterModal } from './components/PosterModal';
 import { ConsultationFormModal } from './components/ConsultationFormModal';
+import { WhatsAppLinkGenerator } from './components/WhatsAppLinkGenerator';
 
 interface ActiveModalState {
   title: string;
@@ -881,19 +883,15 @@ export default function App() {
                     </div>
 
                     <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E6DF] pt-4">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleSelectForBooking(
-                            `${pkg.name}${pkg.malayalamName ? ` (${pkg.malayalamName})` : ''}`,
-                            isHomeCategory ? 'home' : 'clinic'
-                          )
-                        }
+                      <a
+                        href={buildPackageWhatsAppLink(pkg)}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 rounded-lg bg-[#1E4631] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#163625] whitespace-nowrap shrink-0"
                       >
-                        <Calendar className="h-3.5 w-3.5" />
+                        <WhatsAppIcon className="h-4 w-4 text-[#6EE79E]" />
                         Book This Package
-                      </button>
+                      </a>
                       <button
                         type="button"
                         onClick={openModal}
@@ -906,6 +904,8 @@ export default function App() {
                 );
               })}
             </div>
+
+            <WhatsAppLinkGenerator />
           </div>
         </section>
 

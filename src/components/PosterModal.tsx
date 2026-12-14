@@ -261,34 +261,32 @@ export function PosterModal({
               <Phone className="h-4 w-4" />
               Call {CLINIC_INFO.phoneDisplay}
             </a>
-            {hasChecklist && (
-              <a
-                href={buildDirectWhatsAppHref()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1E4631] hover:underline whitespace-nowrap shrink-0"
+            {onBook && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onBook(selectedItems);
+                }}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#556158] hover:text-[#1E4631] hover:underline whitespace-nowrap shrink-0"
               >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp Selected ({selectedItems.length})
-              </a>
+                <Calendar className="h-4 w-4" />
+                Book via Form
+              </button>
             )}
           </div>
 
-          {onBook && (
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onBook(selectedItems);
-              }}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#1E4631] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#163625] whitespace-nowrap shrink-0"
-            >
-              <Calendar className="h-4 w-4" />
-              {selectedItems.length > 0 && hasChecklist
-                ? `Book This Package (${selectedItems.length} Selected)`
-                : 'Book This Package'}
-            </button>
-          )}
+          <a
+            href={buildDirectWhatsAppHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#1E4631] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#163625] whitespace-nowrap shrink-0"
+          >
+            <MessageCircle className="h-4 w-4 text-[#6EE79E]" />
+            {selectedItems.length > 0 && hasChecklist
+              ? `Book This Package (${selectedItems.length} Selected)`
+              : 'Book This Package'}
+          </a>
         </div>
       </div>
     </div>

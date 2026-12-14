@@ -76,6 +76,38 @@ export const CLINIC_INFO = {
   ],
 };
 
+export function buildWhatsAppDeepLink(
+  message: string,
+  phoneNumber: string = CLINIC_INFO.phoneRaw
+): string {
+  const digits = phoneNumber.replace(/\D/g, '');
+  const normalized =
+    digits.length === 10
+      ? `91${digits}`
+      : digits || `91${CLINIC_INFO.phoneRaw}`;
+  return `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildPackageWhatsAppMessage(
+  packageName: string,
+  malayalamName?: string
+): string {
+  const fullName = malayalamName
+    ? `${packageName} (${malayalamName})`
+    : packageName;
+  return `Namaskaram SriSri Ayurveda Thrissur, I would like to book / know more about the ${fullName} package.`;
+}
+
+export function buildPackageWhatsAppLink(
+  pkg: Pick<WellnessPackage, 'name' | 'malayalamName'>,
+  phoneNumber: string = CLINIC_INFO.phoneRaw
+): string {
+  return buildWhatsAppDeepLink(
+    buildPackageWhatsAppMessage(pkg.name, pkg.malayalamName),
+    phoneNumber
+  );
+}
+
 export const PACKAGE_FILTERS: { id: PackageCategory; label: string }[] = [
   { id: 'all', label: 'All Packages' },
   { id: 'one-day', label: 'One-Day Break' },
