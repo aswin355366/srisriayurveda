@@ -15,6 +15,7 @@ interface PosterModalProps {
   defaultSelectAll?: boolean;
   idealFor?: string;
   onBook?: (selectedItems: string[]) => void;
+  onBookPackage?: (selectedItems: string[]) => void;
 }
 
 export function PosterModal({
@@ -30,6 +31,7 @@ export function PosterModal({
   defaultSelectAll = true,
   idealFor,
   onBook,
+  onBookPackage,
 }: PosterModalProps) {
   const [showSecondary, setShowSecondary] = useState(false);
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -276,17 +278,33 @@ export function PosterModal({
             )}
           </div>
 
-          <a
-            href={buildDirectWhatsAppHref()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#1E4631] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#163625] whitespace-nowrap shrink-0"
-          >
-            <MessageCircle className="h-4 w-4 text-[#6EE79E]" />
-            {selectedItems.length > 0 && hasChecklist
-              ? `Book This Package (${selectedItems.length} Selected)`
-              : 'Book This Package'}
-          </a>
+          {onBookPackage ? (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onBookPackage(selectedItems);
+              }}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#1E4631] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#163625] whitespace-nowrap shrink-0"
+            >
+              <MessageCircle className="h-4 w-4 text-[#6EE79E]" />
+              {selectedItems.length > 0 && hasChecklist
+                ? `Book This Package (${selectedItems.length} Selected)`
+                : 'Book This Package'}
+            </button>
+          ) : (
+            <a
+              href={buildDirectWhatsAppHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#1E4631] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#163625] whitespace-nowrap shrink-0"
+            >
+              <MessageCircle className="h-4 w-4 text-[#6EE79E]" />
+              {selectedItems.length > 0 && hasChecklist
+                ? `Book This Package (${selectedItems.length} Selected)`
+                : 'Book This Package'}
+            </a>
+          )}
         </div>
       </div>
     </div>

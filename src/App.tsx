@@ -41,11 +41,11 @@ import {
   CLINIC_GALLERY_IMAGES,
   DOCTOR_ACHIEVEMENTS,
   GOOGLE_REVIEWS,
-  buildPackageWhatsAppLink,
 } from './data/clinicData';
 import { PosterModal } from './components/PosterModal';
 import { ConsultationFormModal } from './components/ConsultationFormModal';
 import { WhatsAppLinkGenerator } from './components/WhatsAppLinkGenerator';
+import { PackageBookingModal } from './components/PackageBookingModal';
 
 interface ActiveModalState {
   title: string;
@@ -58,6 +58,8 @@ interface ActiveModalState {
   defaultSelectAll?: boolean;
   idealFor?: string;
   packageIdForBooking?: string;
+  packageMalayalamName?: string;
+  packageSetting?: string;
   bookingVisitType?: 'clinic' | 'home';
 }
 
@@ -138,6 +140,12 @@ export default function App() {
   >({});
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [modalPoster, setModalPoster] = useState<ActiveModalState | null>(null);
+  const [bookingModalPkg, setBookingModalPkg] = useState<{
+    name: string;
+    malayalamName?: string;
+    setting?: string;
+    selectedItems?: string[];
+  } | null>(null);
   const [onlineConsultOpen, setOnlineConsultOpen] = useState(false);
   const [panchakarmaOpen, setPanchakarmaOpen] = useState(false);
   const [eyeTreatmentsOpen, setEyeTreatmentsOpen] = useState(false);
@@ -246,6 +254,8 @@ export default function App() {
       defaultSelectAll: true,
       idealFor: pkg.idealFor,
       packageIdForBooking: `${pkg.name}${pkg.malayalamName ? ` (${pkg.malayalamName})` : ''}`,
+      packageMalayalamName: pkg.malayalamName,
+      packageSetting: pkg.setting,
       bookingVisitType: pkg.category === 'home-care' ? 'home' : 'clinic',
     });
   };
@@ -797,6 +807,8 @@ export default function App() {
                     includedItems: pkg.includedSteps,
                     idealFor: pkg.idealFor,
                     packageIdForBooking: `${pkg.name}${pkg.malayalamName ? ` (${pkg.malayalamName})` : ''}`,
+                    packageMalayalamName: pkg.malayalamName,
+                    packageSetting: pkg.setting,
                     bookingVisitType: isHomeCategory ? 'home' : 'clinic',
                   });
 
@@ -883,15 +895,20 @@ export default function App() {
                     </div>
 
                     <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E6DF] pt-4">
-                      <a
-                        href={buildPackageWhatsAppLink(pkg)}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setBookingModalPkg({
+                            name: pkg.name,
+                            malayalamName: pkg.malayalamName,
+                            setting: pkg.setting,
+                          })
+                        }
                         className="inline-flex items-center gap-2 rounded-lg bg-[#1E4631] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#163625] whitespace-nowrap shrink-0"
                       >
                         <WhatsAppIcon className="h-4 w-4 text-[#6EE79E]" />
                         Book This Package
-                      </a>
+                      </button>
                       <button
                         type="button"
                         onClick={openModal}
@@ -2831,6 +2848,27 @@ export default function App() {
                 )
             : undefined
         }
+        onBookPackage={
+          modalPoster?.packageIdForBooking
+            ? (chosenItems) =>
+                setBookingModalPkg({
+                  name: modalPoster.title,
+                  malayalamName: modalPoster.packageMalayalamName,
+                  setting: modalPoster.packageSetting,
+                  selectedItems: chosenItems,
+                })
+            : undefined
+        }
+      />
+
+      {/* Package Booking Popup Modal (Name, Gender, Date & Time -> WhatsApp) */}
+      <PackageBookingModal
+        isOpen={Boolean(bookingModalPkg)}
+        onClose={() => setBookingModalPkg(null)}
+        packageName={bookingModalPkg?.name ?? ''}
+        malayalamName={bookingModalPkg?.malayalamName}
+        setting={bookingModalPkg?.setting}
+        selectedItems={bookingModalPkg?.selectedItems}
       />
 
       {/* Online Consultation Form Modal */}
