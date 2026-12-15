@@ -40,11 +40,11 @@ import {
   EDUCATIONAL_POSTERS,
   CLINIC_GALLERY_IMAGES,
   DOCTOR_ACHIEVEMENTS,
+  DOCTOR_PROFILE,
   GOOGLE_REVIEWS,
 } from './data/clinicData';
 import { PosterModal } from './components/PosterModal';
 import { ConsultationFormModal } from './components/ConsultationFormModal';
-import { WhatsAppLinkGenerator } from './components/WhatsAppLinkGenerator';
 import { PackageBookingModal } from './components/PackageBookingModal';
 
 interface ActiveModalState {
@@ -225,7 +225,7 @@ export default function App() {
       `• Name: ${req.name}`,
       `• Phone: ${req.phone}`,
       `• Package / Therapy: ${req.service}`,
-      `• Visit Type: ${req.visitType === 'home' ? 'Home Service' : 'At Clinic (Pullat Ln)'}`,
+      `• Visit Type: ${req.visitType === 'home' ? 'Home Service' : 'At Clinic (Kunnath Ln)'}`,
       `• Preferred Date: ${req.date}`,
     ];
     if (req.selectedItems.length > 0) {
@@ -557,7 +557,7 @@ export default function App() {
                 </div>
 
                 <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-[#4A564D]">
-                  <span>Pullat Lane, near Thiruvambady Temple</span>
+                  <span>Kunnath Lane, near Thiruvambady Temple</span>
                   <span aria-hidden="true">·</span>
                   <span>{CLINIC_INFO.googleRating} Stars on Google Reviews</span>
                   <span aria-hidden="true">·</span>
@@ -719,7 +719,7 @@ export default function App() {
                   Clinic & Home
                 </div>
                 <div className="mt-0.5 text-xs text-[#556158]">
-                  Pullat Ln, Thiruvambady
+                  Kunnath Ln, Thiruvambady
                 </div>
               </div>
             </div>
@@ -921,8 +921,6 @@ export default function App() {
                 );
               })}
             </div>
-
-            <WhatsAppLinkGenerator />
           </div>
         </section>
 
@@ -2096,6 +2094,81 @@ export default function App() {
               ))}
             </div>
           </div>
+
+          {/* Structured Doctor Credentials & Experience (SEO & AI-Readable Profile) */}
+          <div className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
+            <article
+              aria-labelledby="doctor-profile-heading"
+              className="rounded-2xl border border-[#DCE5DE] bg-[#FAFAF7] p-6 sm:p-8"
+            >
+              <div className="max-w-3xl">
+                <p className="text-xs font-semibold tracking-wide text-[#B45F27] uppercase">
+                  Physician Profile · Thrissur, Kerala
+                </p>
+                <h2
+                  id="doctor-profile-heading"
+                  className="mt-1.5 font-display text-xl font-semibold tracking-tight text-[#1A241E] sm:text-2xl"
+                >
+                  {DOCTOR_PROFILE.heading}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#3F4B43]">
+                  {DOCTOR_PROFILE.bio}
+                </p>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div className="rounded-xl border border-[#E2E6DF] bg-white p-5">
+                  <h3 className="font-display text-base font-semibold text-[#1E4631]">
+                    Qualifications &amp; Certifications
+                  </h3>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#2C3A31]">
+                    {DOCTOR_PROFILE.qualifications.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-xl border border-[#E2E6DF] bg-white p-5">
+                  <h3 className="font-display text-base font-semibold text-[#1E4631]">
+                    Clinical &amp; Hospital Experience
+                  </h3>
+                  <p className="mt-3 text-sm font-medium text-[#1A241E]">
+                    Worked at: <span className="font-normal text-[#2C3A31]">{DOCTOR_PROFILE.workedAt}</span>
+                  </p>
+                  <p className="mt-2.5 text-xs font-semibold tracking-wide text-[#556158] uppercase">
+                    Assisted &amp; Clinical Experience
+                  </p>
+                  <ul className="mt-1.5 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#2C3A31]">
+                    {DOCTOR_PROFILE.assistedHospitals.map((hospital) => (
+                      <li key={hospital}>{hospital}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-xl border border-[#E2E6DF] bg-white p-5">
+                  <h3 className="font-display text-base font-semibold text-[#1E4631]">
+                    Continuing Medical Education (CME), Seminars &amp; Conclaves
+                  </h3>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#2C3A31]">
+                    {DOCTOR_PROFILE.cmeAndSeminars.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-xl border border-[#E2E6DF] bg-white p-5">
+                  <h3 className="font-display text-base font-semibold text-[#1E4631]">
+                    Community Outreach &amp; Holistic Wellness
+                  </h3>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#2C3A31]">
+                    {DOCTOR_PROFILE.communityAndYoga.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
         </section>
 
         {/* Section 6: Clinic Location, Google Reviews & Appointment Booking */}
@@ -2214,7 +2287,7 @@ export default function App() {
                   >
                     <img
                       src={CLINIC_INFO.locationMapImage}
-                      alt="Directions to SriSri Ayurveda Wellness Centre on Pullat Lane near Thiruvambady Temple, Thrissur"
+                      alt="Directions to SriSri Ayurveda Wellness Centre on Kunnath Lane near Thiruvambady Temple, Thrissur"
                       referrerPolicy="no-referrer"
                       className="h-72 w-full object-cover object-[center_44%] transition-transform duration-200 group-hover:scale-[1.01]"
                     />
@@ -2311,7 +2384,7 @@ export default function App() {
                         <dd className="font-medium text-[#1A241E]">
                           {submittedRequest.visitType === 'home'
                             ? 'Home Service'
-                            : 'At Clinic (Pullat Ln)'}
+                            : 'At Clinic (Kunnath Ln)'}
                         </dd>
                       </div>
                       <div className="flex justify-between gap-4">
@@ -2762,7 +2835,7 @@ export default function App() {
                 {CLINIC_INFO.brandFull} · {CLINIC_INFO.malayalamBrand}
               </p>
               <p className="text-xs text-[#556158]">
-                {CLINIC_INFO.doctorName} · Pullat Ln, Near Thiruvambady Temple, Thrissur ·{' '}
+                {CLINIC_INFO.doctorName} · Kunnath Ln, Near Thiruvambady Temple, Thrissur ·{' '}
                 {CLINIC_INFO.phoneDisplay} · {CLINIC_INFO.websiteDomain}
               </p>
             </div>

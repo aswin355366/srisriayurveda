@@ -62,7 +62,7 @@ export const CLINIC_INFO = {
   locationMapImage: '/assets/aistudio/Location_6fcacb65.webp',
   googleBadgeImage: '/assets/aistudio/Google-Reviews_43b672bf.webp',
   addressLines: [
-    'Pullat Lane, Near Thiruvambady SreeKrishna Temple',
+    'Kunnath Lane, Near Thiruvambady SreeKrishna Temple',
     'Poonkunnam, Thrissur, Kerala',
   ],
   landmarks: [
@@ -1050,7 +1050,7 @@ export const CLINIC_GALLERY_IMAGES: ClinicGalleryItem[] = [
   {
     id: 'clinic-exterior',
     title: 'Clinic Exterior',
-    caption: 'Pullat Lane, near Thiruvambady Temple, Thrissur',
+    caption: 'Kunnath Lane, near Thiruvambady Temple, Thrissur',
     image: '/assets/aistudio/unnamed_ebe50dc5.webp',
     objectPositionClass: 'object-center',
   },
@@ -1156,7 +1156,51 @@ export const DOCTOR_ACHIEVEMENTS: DoctorAchievementItem[] = [
     image: '/assets/aistudio/WhatsApp_Image_2026-11-21_at_10.57.11_AM__1__1a1a6ce0.webp',
     imageClass: 'object-contain bg-[#F2F4F0]',
   },
+  {
+    id: 'pgdact-convocation',
+    title: 'PG Diploma in Ayurveda Cosmetology & Trichology',
+    caption: 'Receiving Postgraduate Diploma in Ayurveda Cosmetology and Trichology (PGDACT) certificate',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-15_at_10.28.05_AM_61ad949b.jpeg',
+    imageClass: 'object-cover object-[center_20%]',
+  },
+  {
+    id: 'ayurveda-day-awareness',
+    title: 'National Ayurveda Day Community Talk',
+    caption: 'Addressing local residents during an outdoor Ayurveda health awareness program',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-15_at_10.21.52_AM_cd1a094b.jpeg',
+    imageClass: 'object-cover object-[center_20%]',
+  },
 ];
+
+export const DOCTOR_PROFILE = {
+  heading: 'Dr. Anagha Aswin — Ayurvedic Physician in Thrissur, Kerala',
+  bio: 'Lead Ayurvedic consultant at SriSri Ayurveda Wellness Centre, Thrissur, Kerala, integrating classical Kerala Panchakarma, Nadi Pariksha pulse diagnosis, Ayurvedic nutrition, cosmetology and trichology, and therapeutic yoga for holistic family care.',
+  qualifications: [
+    'Training & Certification in Para-Surgical Procedures — National Ayurveda Research Institute for Panchakarma (NARIP), Cheruthuruthy (2026)',
+    'Postgraduate Diploma in Ayurveda Nutrition (PGDAN) (2025)',
+    'Postgraduate Diploma in Ayurveda Cosmetology and Trichology (PGDACT) (2024)',
+    'Certification in Nadi Pariksha (Pulse Diagnosis) — Sri Sri Ayurveda, Bangalore (Art of Living) (2023)',
+    'Bachelor of Ayurvedic Medicine and Surgery (BAMS)',
+  ],
+  workedAt: 'Oushadhi Panchakarma Hospital, Thrissur, Kerala',
+  assistedHospitals: [
+    'National Ayurveda Research Institute for Panchakarma (NARIP), Cheruthuruthy',
+    'Vishnu Ayurveda Hospital, Shoranur',
+    'Government Ayurveda Hospital, Valappad',
+    'Government Ayurveda Hospital, Anthikad',
+    'Government District Hospital, Wadakkanchery',
+    'Government District Hospital, Tirur',
+  ],
+  cmeAndSeminars: [
+    'Ayurveda Medical Association of India (AMAI) Continuing Medical Education (CME) programs across Nattika, Kodungallur, Ollur, Kakkanad, Avinissery, and Cherpu',
+    'Ayurveda Conclave, Kochi, Kerala',
+    'Clinical Seminars & Webinars at Jubilee Ayurveda Hospital (Thrissur), Sitaram Ayurveda Hospital (Thrissur), and SNA Oushadhasala (Thrissur)',
+  ],
+  communityAndYoga: [
+    'Conducted public and school health awareness classes in Nattika, Manalur, and Thrissur, Kerala',
+    'Guided personalized offline and online therapeutic yoga sessions for patients in Thrissur',
+  ],
+};
 
 export interface GoogleReviewItem {
   id: string;
