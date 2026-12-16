@@ -732,29 +732,24 @@ export default function App() {
           className="border-t border-[#E2E6DF] bg-white py-14 sm:py-16"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-2xl border border-[#E2E6DF] bg-[#F4F7F2] px-5 py-9 sm:px-8 sm:py-11">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 flex flex-col justify-between px-4 py-2.5 text-[11px] leading-snug font-medium text-[#1E4631]/35 select-none sm:px-6 sm:py-3 sm:text-xs"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-                  <span>വേദനാശമനം — Pain relief</span>
-                  <span>ചലനശേഷി മെച്ചപ്പെടുത്തുന്നു — Improves mobility</span>
-                  <span>നീർക്കെട്ട് കുറയ്ക്കുന്നു — Reduces swelling / inflammation</span>
-                </div>
-                <div className="hidden items-center justify-around gap-8 text-[#1E4631]/16 lg:flex">
-                  <span>ശരീരഘടന (പോസ്ച്ചർ) ശരിയാക്കുന്നു — Corrects body posture</span>
-                  <span>വേദനാശമനം — Pain relief</span>
-                  <span>മാനസിക സമ്മർദ്ദം കുറയ്ക്കുന്നു — Reduces mental stress</span>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-                  <span>ശരീരഘടന (പോസ്ച്ചർ) ശരിയാക്കുന്നു — Corrects body posture</span>
-                  <span>മാനസിക സമ്മർദ്ദം കുറയ്ക്കുന്നു — Reduces mental stress</span>
-                </div>
+            <div className="rounded-2xl border border-[#D4E2D8] bg-[#F4F7F2] px-5 py-6 sm:px-8 sm:py-7">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-2.5">
+                <span className="inline-flex items-center gap-2 rounded-lg border border-[#C2D8C8] bg-[#E5F0E8] px-3 py-1.5 text-xs font-semibold text-[#163625] sm:text-sm">
+                  <span className="h-1.5 w-1.5 rounded-sm bg-[#B45F27]" aria-hidden="true" />
+                  വേദനാശമനം — Pain relief
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-lg border border-[#C2D8C8] bg-[#E5F0E8] px-3 py-1.5 text-xs font-semibold text-[#163625] sm:text-sm">
+                  <span className="h-1.5 w-1.5 rounded-sm bg-[#B45F27]" aria-hidden="true" />
+                  ചലനശേഷി മെച്ചപ്പെടുത്തുന്നു — Improves mobility
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-lg border border-[#C2D8C8] bg-[#E5F0E8] px-3 py-1.5 text-xs font-semibold text-[#163625] sm:text-sm">
+                  <span className="h-1.5 w-1.5 rounded-sm bg-[#B45F27]" aria-hidden="true" />
+                  നീർക്കെട്ട് കുറയ്ക്കുന്നു — Reduces swelling / inflammation
+                </span>
               </div>
 
-              <div className="relative z-10 my-3 grid grid-cols-1 gap-6 sm:my-2 lg:grid-cols-12 lg:items-center">
-                <div className="rounded-xl border border-[#E2E6DF]/90 bg-white/88 p-5 backdrop-blur-[2px] lg:col-span-7">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+                <div className="rounded-xl border border-[#E2E6DF] bg-white p-5 lg:col-span-7">
                   <p className="text-xs font-semibold tracking-wide text-[#B45F27] uppercase">
                     Wellness Packages
                   </p>
@@ -769,7 +764,7 @@ export default function App() {
                 </div>
 
                 {/* What Makes Our Packages Special */}
-                <div className="rounded-xl border border-[#D4E2D8] bg-[#F5F9F6]/92 p-5 backdrop-blur-[2px] lg:col-span-5">
+                <div className="rounded-xl border border-[#D4E2D8] bg-[#F5F9F6] p-5 lg:col-span-5">
                   <p className="text-xs font-semibold tracking-wide text-[#B45F27] uppercase">
                     What Makes Our Packages Special
                   </p>
@@ -780,6 +775,17 @@ export default function App() {
                     care and optimal results.
                   </p>
                 </div>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5">
+                <span className="inline-flex items-center gap-2 rounded-lg border border-[#C2D8C8] bg-[#E5F0E8] px-3 py-1.5 text-xs font-semibold text-[#163625] sm:text-sm">
+                  <span className="h-1.5 w-1.5 rounded-sm bg-[#B45F27]" aria-hidden="true" />
+                  ശരീരഘടന (പോസ്ച്ചർ) ശരിയാക്കുന്നു — Corrects body posture
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-lg border border-[#C2D8C8] bg-[#E5F0E8] px-3 py-1.5 text-xs font-semibold text-[#163625] sm:text-sm">
+                  <span className="h-1.5 w-1.5 rounded-sm bg-[#B45F27]" aria-hidden="true" />
+                  മാനസിക സമ്മർദ്ദം കുറയ്ക്കുന്നു — Reduces mental stress
+                </span>
               </div>
             </div>
 
