@@ -1212,6 +1212,41 @@ export interface GoogleReviewItem {
 
 export const GOOGLE_REVIEWS: GoogleReviewItem[] = [
   {
+    id: 'review-20',
+    rating: 5,
+    timeAgo: '2 days ago',
+    authorLabel: 'Google Review · Authentic Ayurveda Massage',
+    text: 'Very Authentic Ayurveda Massage. Doctor checks first on our ailments and then Massage starts. Sumesh with his wife experience did the massage . Lot of relief . One should visit this place and experience the massage . Professional work. Best Wishes to Dr Anagha Aswin for her good initiative.',
+  },
+  {
+    id: 'review-19',
+    rating: 5,
+    timeAgo: '3 days ago',
+    authorLabel: 'Google Review · Clinic Visit',
+    text: 'It was great experience',
+  },
+  {
+    id: 'review-18',
+    rating: 5,
+    timeAgo: '4 days ago',
+    authorLabel: 'Google Review · Clinic Service',
+    text: 'Very good service',
+  },
+  {
+    id: 'review-17',
+    rating: 5,
+    timeAgo: '1 week ago',
+    authorLabel: 'Google Review · Clinic Service',
+    text: 'Excellent service',
+  },
+  {
+    id: 'review-16',
+    rating: 4,
+    timeAgo: '2 weeks ago',
+    authorLabel: 'Google Review · Basic Plan',
+    text: 'Good experience the basic plan was relieving!!',
+  },
+  {
     id: 'review-15',
     rating: 5,
     timeAgo: '2 days ago',
@@ -1317,3 +1352,52 @@ export const GOOGLE_REVIEWS: GoogleReviewItem[] = [
     text: 'Nice experience.',
   },
 ];
+
+export interface HomeFaqItem {
+  question: string;
+  answer: string;
+  linkPath?: string;
+  linkLabel?: string;
+}
+
+export const HOME_FAQS: HomeFaqItem[] = [
+  {
+    question: 'What is the price of full body Ayurvedic Massage in Thrissur at SriSri Ayurveda?',
+    answer:
+      'Our full body Ayurvedic Massage in Thrissur (Abhyangam) starts at ₹1,200 for a 45 to 60 minute session using warm medicated herbal oils tailored by Dr. Anagha Aswin. Optional add-ons such as a medicated steam bath, Kizhi, or Shirodhara are quoted transparently before your session.',
+    linkPath: '/ayurvedic-massage-thrissur/',
+    linkLabel: 'View Ayurvedic Massage details & pricing',
+  },
+  {
+    question: 'What is the difference between Abhyangam and Uzhichil?',
+    answer:
+      'Abhyangam is a soothing full body warm herbal oil massage focused on relaxation, circulation, and better sleep. Uzhichil is a traditional Kerala therapeutic massage using deeper, rhythmic strokes with targeted medicated oils—often prescribed alongside Kizhi, Vasthi, and Lepanam for muscle stiffness, back pain, and joint recovery.',
+    linkPath: '/panchakarma-treatment-thrissur/',
+    linkLabel: 'Explore Panchakarma & Uzhichil therapies',
+  },
+  {
+    question: 'How does Nadi Pariksha (pulse diagnosis) work and how should I prepare?',
+    answer:
+      'Nadi Pariksha is a gentle, non-invasive Ayurvedic pulse reading performed by Dr. Anagha Aswin (certified at Sri Sri Ayurveda, Bangalore) to assess your constitution (Prakriti) and root imbalances affecting digestion, stress, sleep, weight, or skin/hair health. For the clearest reading, visit in the morning on an empty stomach or 2 to 3 hours after a light meal.',
+    linkPath: '/nadi-pariksha-ayurveda-doctor-thrissur/',
+    linkLabel: 'Read more about Nadi Pariksha in Thrissur',
+  },
+  {
+    question: 'Do you offer Panchakarma and joint care for back or knee pain in Thrissur?',
+    answer:
+      'Yes. We offer convenient outpatient daycare Panchakarma and pain-relief therapies including Kati Vasthi, Greeva Vasti, Januvasti, Elakizhi, Podikizhi, Pizhichil, and Nasyam, as well as our Sandhi Sanjeevani and Kati Restore programs supervised by Dr. Anagha Aswin (ex-Oushadhi Panchakarma Hospital, Thrissur & NARIP trained).',
+    linkPath: '/panchakarma-treatment-thrissur/',
+    linkLabel: 'See Panchakarma treatments & duration',
+  },
+  {
+    question: 'Are female therapists available for women, and do you offer home service?',
+    answer:
+      'Yes. We strictly pair female therapists for female patients and male therapists for male patients in clean, private rooms. We also provide gentle home-service Ayurvedic massage, senior geriatric care (Amritam), and traditional postnatal Prasavaraksha across Thrissur.',
+  },
+  {
+    question: 'Where is SriSri Ayurveda Wellness Centre located and what are your timings?',
+    answer:
+      'We are located on Kunnath Lane, near Thiruvambady SreeKrishna Temple, Poonkunnam, Thrissur, Kerala—about 2 minutes (600 m) from Thiruvambadi Temple Pond. Clinic hours are Monday to Saturday, 9:00 AM to 6:30 PM, and Sunday by prior appointment. Call or WhatsApp 94009 67551 to book.',
+  },
+];
+

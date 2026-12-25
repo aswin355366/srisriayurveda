@@ -1,4 +1,4 @@
-import { useState, useRef, type FormEvent } from 'react';
+import { useEffect, useState, useRef, type FormEvent } from 'react';
 import {
   Phone,
   MapPin,
@@ -42,10 +42,12 @@ import {
   DOCTOR_ACHIEVEMENTS,
   DOCTOR_PROFILE,
   GOOGLE_REVIEWS,
+  HOME_FAQS,
 } from './data/clinicData';
 import { PosterModal } from './components/PosterModal';
 import { ConsultationFormModal } from './components/ConsultationFormModal';
 import { PackageBookingModal } from './components/PackageBookingModal';
+import { SERVICE_PAGE_LIST } from './data/servicePages';
 
 interface ActiveModalState {
   title: string;
@@ -131,7 +133,21 @@ function WhatsAppIcon({ className = 'h-4 w-4' }: { className?: string }) {
   );
 }
 
-export default function App() {
+export default function App({
+  onNavigate,
+}: {
+  onNavigate?: (path: string) => void;
+} = {}) {
+  const handleServiceLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    path: string
+  ) => {
+    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onNavigate(path);
+  };
   const [reviewsPaused, setReviewsPaused] = useState(false);
   const [heroReviewsPaused, setHeroReviewsPaused] = useState(false);
   const [achievementsPaused, setAchievementsPaused] = useState(false);
@@ -139,6 +155,28 @@ export default function App() {
     Record<string, boolean>
   >({});
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const servicesDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (
+        servicesDropdownRef.current &&
+        !servicesDropdownRef.current.contains(e.target as Node)
+      ) {
+        setServicesDropdownOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setServicesDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, []);
   const [modalPoster, setModalPoster] = useState<ActiveModalState | null>(null);
   const [bookingModalPkg, setBookingModalPkg] = useState<{
     name: string;
@@ -286,6 +324,53 @@ export default function App() {
             aria-label="Primary navigation"
             className="hidden md:flex items-center gap-6 text-sm font-medium text-[#3F4B43]"
           >
+            {/* Services Dropdown */}
+            <div ref={servicesDropdownRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setServicesDropdownOpen((prev) => !prev)}
+                aria-expanded={servicesDropdownOpen}
+                aria-haspopup="menu"
+                className="inline-flex items-center gap-1 hover:text-[#1E4631] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              >
+                Services
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${
+                    servicesDropdownOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {servicesDropdownOpen && (
+                <div
+                  role="menu"
+                  className="absolute left-0 top-full z-50 mt-2 w-80 rounded-xl border border-[#D4DAD0] bg-white p-2 shadow-lg"
+                >
+                  {SERVICE_PAGE_LIST.map((svc) => (
+                    <a
+                      key={svc.slug}
+                      role="menuitem"
+                      href={svc.path}
+                      onClick={(e) => {
+                        setServicesDropdownOpen(false);
+                        handleServiceLinkClick(e, svc.path);
+                      }}
+                      className="block rounded-lg px-3 py-2.5 text-[#1A241E] transition-colors hover:bg-[#F4F7F2]"
+                    >
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-semibold">{svc.navLabel}</span>
+                        <span className="rounded bg-[#E5F0E8] px-1.5 py-0.5 text-[10px] font-semibold text-[#163625]">
+                          {svc.shortTag}
+                        </span>
+                      </span>
+                      <span className="mt-0.5 block text-xs text-[#556158] line-clamp-2">
+                        {svc.anchorText}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <a
               href="#packages"
               className="hover:text-[#1E4631] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
@@ -371,6 +456,27 @@ export default function App() {
         {mobileMenuOpen && (
           <div className="border-t border-[#E2E6DF] bg-[#FAFAF7] px-4 py-4 md:hidden">
             <nav className="flex flex-col gap-3 text-sm font-medium text-[#1A241E]">
+              <div className="rounded-lg border border-[#E2E6DF] bg-white p-2.5">
+                <p className="px-1 pb-1.5 text-[11px] font-semibold tracking-wide text-[#B45F27] uppercase">
+                  Core Services
+                </p>
+                <div className="flex flex-col gap-1">
+                  {SERVICE_PAGE_LIST.map((svc) => (
+                    <a
+                      key={svc.slug}
+                      href={svc.path}
+                      onClick={(e) => {
+                        setMobileMenuOpen(false);
+                        handleServiceLinkClick(e, svc.path);
+                      }}
+                      className="rounded-md px-2 py-1.5 text-sm hover:bg-[#F4F7F2] hover:text-[#1E4631]"
+                    >
+                      {svc.navLabel}{' '}
+                      <span className="text-xs text-[#556158]">· {svc.shortTag}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
               <a
                 href="#packages"
                 onClick={() => setMobileMenuOpen(false)}
@@ -486,14 +592,15 @@ export default function App() {
                   className="mt-3 font-display font-semibold tracking-tight text-[#1A241E] text-balance"
                   style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.25rem)', lineHeight: 1.12 }}
                 >
-                  Friendly, traditional Kerala Ayurveda wellness packages close to home.
+                  Sri Sri Ayurveda Wellness Centre &amp; Clinic in Thrissur
                 </h1>
 
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-[#3F4B43]">
                   A small, welcoming neighbourhood Ayurveda clinic near Thiruvambady Temple, Thrissur,
                   led by <strong className="font-semibold text-[#1A241E]">{CLINIC_INFO.doctorName}</strong>.
-                  We focus on practical wellness packages, single-day stress breaks, joint care, and gentle
-                  home visits—honest care for everyday families without luxury spa markups.
+                  We offer practical single-day stress breaks as well as customized 3-day, 5-day, and
+                  7-day wellness packages, joint care, and gentle home visits—honest care for everyday
+                  families without luxury spa markups.
                 </p>
 
                 <div className="mt-4 max-w-xl">
@@ -703,7 +810,7 @@ export default function App() {
                   {WELLNESS_PACKAGES.length} Packages
                 </div>
                 <div className="mt-0.5 text-xs text-[#556158]">
-                  One-day, rejuvenation & care
+                  1, 3, 5 &amp; 7-day plans &amp; care
                 </div>
               </div>
               <div className="px-5 py-4">
@@ -722,6 +829,69 @@ export default function App() {
                   Kunnath Ln, Thiruvambady
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Our Core Services — Keyword-Rich Internal Links to Dedicated Service Pages */}
+        <section
+          id="core-services"
+          className="border-t border-[#E2E6DF] bg-[#F4F7F2] py-12 sm:py-14"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold tracking-wide text-[#B45F27] uppercase">
+                Our Core Services
+              </p>
+              <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-[#1A241E] sm:text-3xl text-balance">
+                Focused Ayurvedic treatments &amp; consultations in Thrissur
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#3F4B43] sm:text-base">
+                Explore dedicated guides with treatment details, session durations, starting
+                prices, and direct WhatsApp booking near Thiruvambady Temple.
+              </p>
+            </div>
+
+            <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {SERVICE_PAGE_LIST.map((svc, idx) => (
+                <a
+                  key={svc.slug}
+                  href={svc.path}
+                  onClick={(e) => handleServiceLinkClick(e, svc.path)}
+                  className={`group flex flex-col justify-between rounded-xl border p-5 transition-colors ${
+                    idx === 0
+                      ? 'border-[#1E4631] bg-white hover:bg-[#F9FCFA]'
+                      : 'border-[#D4E2D8] bg-white hover:border-[#1E4631]'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold tracking-wide text-[#B45F27] uppercase">
+                        0{idx + 1} · Thrissur
+                      </span>
+                      <span
+                        className={`rounded-md px-2.5 py-0.5 text-[11px] font-semibold ${
+                          idx === 0
+                            ? 'bg-[#1E4631] text-white'
+                            : 'bg-[#E5F0E8] text-[#163625]'
+                        }`}
+                      >
+                        {svc.shortTag}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-display text-lg font-semibold text-[#1A241E] group-hover:text-[#1E4631]">
+                      {svc.anchorText}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#4A564D]">
+                      {svc.cardSummary}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E4631]">
+                    Explore {svc.navLabel}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
         </section>
@@ -754,7 +924,7 @@ export default function App() {
                     Wellness Packages
                   </p>
                   <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-[#1A241E] sm:text-3xl text-balance">
-                    Doctor-guided wellness & care packages
+                    Ayurvedic Massage in Thrissur &amp; doctor-guided wellness packages
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-[#2C3A31] sm:text-base">
                     Whether you have a single afternoon to unwind or need dedicated support for
@@ -939,7 +1109,7 @@ export default function App() {
                   Individual Therapies
                 </p>
                 <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-[#1A241E] sm:text-3xl text-balance">
-                  Take what you need — single sessions or custom plans
+                  Uzhichil, Panchakarma &amp; single-session Ayurvedic therapies
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#3F4B43] sm:text-base">
                   You don&apos;t have to commit to a multi-day package. Pick Panchakarma, Eye
@@ -2338,7 +2508,7 @@ export default function App() {
                   Appointments
                 </p>
                 <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-[#1A241E]">
-                  Book a consultation or package
+                  Book Nadi Pariksha, consultation or package
                 </h2>
                 <p className="mt-1.5 text-sm text-[#556158]">
                   Consultation with {CLINIC_INFO.doctorName} ({CLINIC_INFO.doctorMalayalam}).
@@ -2822,6 +2992,54 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* Section: Frequently Asked Questions (Local SEO & Patient Guide) */}
+        <section
+          id="faq"
+          className="scroll-mt-20 border-t border-[#E2E6DF] bg-[#FAFAF7] py-14 sm:py-16"
+        >
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+              <p className="text-xs font-semibold tracking-wide text-[#B45F27] uppercase">
+                Frequently Asked Questions
+              </p>
+              <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-[#1A241E] sm:text-3xl text-balance">
+                Ayurvedic Massage in Thrissur, Uzhichil &amp; Nadi Pariksha FAQs
+              </h2>
+              <p className="mt-2 text-sm text-[#556158] sm:text-base">
+                Clear answers on pricing, session durations, therapist pairing, and pulse diagnosis
+                before your visit.
+              </p>
+            </div>
+
+            <div className="mt-8 space-y-3">
+              {HOME_FAQS.map((faq) => (
+                <details
+                  key={faq.question}
+                  className="group rounded-xl border border-[#E2E6DF] bg-white p-5 open:border-[#1E4631]/40 open:bg-[#F5F9F6]"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-semibold text-[#1A241E]">
+                    <span>{faq.question}</span>
+                    <ChevronDown className="h-4 w-4 shrink-0 text-[#1E4631] transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-[#3F4B43]">
+                    {faq.answer}
+                  </p>
+                  {faq.linkPath && faq.linkLabel && (
+                    <a
+                      href={faq.linkPath}
+                      onClick={(e) => handleServiceLinkClick(e, faq.linkPath!)}
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E4631] hover:underline underline-offset-4"
+                    >
+                      {faq.linkLabel}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Quiet Footer */}
@@ -2848,6 +3066,16 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#556158]">
+            {SERVICE_PAGE_LIST.map((svc) => (
+              <a
+                key={svc.slug}
+                href={svc.path}
+                onClick={(e) => handleServiceLinkClick(e, svc.path)}
+                className="hover:text-[#1E4631]"
+              >
+                {svc.navLabel}
+              </a>
+            ))}
             <a href="#packages" className="hover:text-[#1E4631]">
               Packages
             </a>

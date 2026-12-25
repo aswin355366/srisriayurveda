@@ -11,6 +11,18 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          massage: path.resolve(__dirname, 'ayurvedic-massage-thrissur/index.html'),
+          panchakarmaTreatment: path.resolve(__dirname, 'panchakarma-treatment-thrissur/index.html'),
+          nadiParikshaDoctor: path.resolve(__dirname, 'nadi-pariksha-ayurveda-doctor-thrissur/index.html'),
+          panchakarmaLegacy: path.resolve(__dirname, 'panchakarma-thrissur/index.html'),
+          nadiParikshaLegacy: path.resolve(__dirname, 'nadi-pariksha-thrissur/index.html'),
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
